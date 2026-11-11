@@ -1,5 +1,5 @@
 from fastapi import APIRouter, HTTPException
-from schemas import NovoPedido, AtualizarPedido
+from loja.schemas.schemas import NovoPedido, AtualizarPedido
 from crud import pedidos as crud_pedidos
 
 router = APIRouter(tags=["Pedidos"])
@@ -20,7 +20,7 @@ def listar_pedido():
 
 @router.put("/pedidos/{id_pedido}")
 def alterar_pedido(id_pedido: int, novo_id_cliente: AtualizarPedido):
-    resultado = crud_pedidos.atualizar_pedido(novo_id_cliente.cliente.id, id_pedido)
+    resultado = crud_pedidos.atualizar_pedido(novo_id_cliente.cliente_id, id_pedido)
     if resultado == False:
         raise HTTPException(status_code=404, detail='Pedido esta desativado ou não existe')
     return {"Mensagem": "Pedido alterado", "Registro": resultado}
